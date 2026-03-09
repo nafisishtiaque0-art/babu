@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Naznin Nishu ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@300;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+        }
+
+        /* Background Image with Blur Effect */
+        .bg-image {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('21958.jpg') no-repeat center center/cover;
+            filter: brightness(0.7) blur(2px);
+            z-index: -1;
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 0;
+        }
+
+        /* Screen Styles */
+        .screen {
+            position: absolute;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center; z-index: 10;
+            transition: all 0.8s ease-in-out;
+            padding: 20px;
+        }
+
+        .hidden { opacity: 0; pointer-events: none; transform: translateY(30px); }
+
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            color: white;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        /* Typography */
+        h1 { font-family: 'Pacifico', cursive; font-size: 2.5rem; color: #ff85a2; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .glow-text { animation: glow 1.5s ease-in-out infinite alternate; font-family: 'Dancing Script', cursive; font-size: 3.5rem; }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4d6d; }
+            to { text-shadow: 0 0 20px #ff4d6d, 0 0 30px #ff85a2; }
+        }
+
+        /* Interactive Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff85a2);
+            color: white; border: none;
+            padding: 15px 35px; border-radius: 50px;
+            font-size: 1.2rem; cursor: pointer;
+            margin-top: 25px; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+        .btn:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6); }
+
+        .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .choice-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 10px; border-radius: 10px; cursor: pointer; }
+        .choice-btn:hover { background: #ff4d6d; }
+
+        /* Hearts & Effects */
+        .heart { position: fixed; color: #ff4d6d; pointer-events: none; z-index: 100; animation: moveUp 4s linear forwards; }
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image"></div>
+    <div class="overlay"></div>
+
+    <div id="s1" class="screen">
+        <h1 class="glow-text">Happy Birthday Nishu! ✨</h1>
+        <p style="color: #eee; font-style: italic;">A little magical journey just for you...</p>
+        <button class="btn" onclick="next(1, 2)">Tap for a Surprise 🎁</button>
+    </div>
+
+    <div id="s2" class="screen hidden">
+        <div class="card">
+            <h2>Challenge Level 1 🌸</h2>
+            <p>Who is the most beautiful 'Pakhi' in Nafis's world?</p>
+            <div class="game-grid">
+                <button class="choice-btn" onclick="next(2, 3)">Nishu Senior ❤️</button>
+                <button class="choice-btn" onclick="alert('Wrong! Try again 😜')">Someone else?</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="s3" class="screen hidden">
+        <div class="card">
+            <h2>Challenge Level 2 💖</h2>
+            <p>How much does Nafis love you?</p>
+            <button class="btn" style="width: 100%;" onclick="next(3, 4)">To the moon and back ∞</button>
+            <button class="btn" style="width: 100%;" onclick="next(3, 4)">More than words can say</button>
+        </div>
+    </div>
+
+    <div id="s4" class="screen hidden">
+        <div class="card">
+            <h1 style="font-size: 2rem;">The Big Question...</h1>
+            <p style="margin: 15px 0;">Will you be my forever Senior? 🕊️</p>
+            <div class="game-grid">
+                <button class="choice-btn" onclick="celebrate()">YES!</button>
+                <button class="choice-btn" onclick="celebrate()">Of Course!</button>
+                <button class="choice-btn" onclick="celebrate()">Definitely!</button>
+                <button class="choice-btn" onclick="celebrate()">Ji, obosshoi!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="s5" class="screen hidden">
+        <h1 class="glow-text" style="font-size: 5rem;">I Love You ❤️</h1>
+        <h2 style="color: white; font-family: 'Pacifico'; margin: 20px 0;">(Naznin Nishu senior)</h2>
+        <div class="card" style="background: none; border: none; box-shadow: none;">
+            <p style="font-size: 1.8rem; line-height: 1.6;">
+                You are the most beautiful part of my life.<br>
+                My Pakhi, my happiness, my everything.
+            </p>
+            <h3 style="font-family: 'Dancing Script'; font-size: 2.5rem; margin-top: 20px; color: #ff85a2;">— Your Nafis</h3>
+        </div>
+    </div>
+
+    <script>
+        function next(current, next) {
+            document.getElementById('s' + current).classList.add('hidden');
+            document.getElementById('s' + next).classList.remove('hidden');
+            startHearts();
+        }
+
+        function celebrate() {
+            next(4, 5);
+            setInterval(createHeart, 150);
+            createFireworkEffect();
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️', '💖', '🌸', '🕊️'][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        function startHearts() {
+            for(let i=0; i<10; i++) setTimeout(createHeart, i*300);
+        }
+
+        function createFireworkEffect() {
+            // Screen flashes light pink on celebration
+            document.querySelector('.overlay').style.background = 'rgba(255, 133, 162, 0.2)';
+        }
+    </script>
+</body>
+</html>
+
